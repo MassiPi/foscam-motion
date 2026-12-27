@@ -1,0 +1,17 @@
+{
+  "domain": "foscam_motion",
+  "name": "Foscam Motion",
+  "codeowners": [
+    "@MassiPI"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "webhook"
+  ],
+  "documentation": "https://github.com/MassiPI/foscam-motion",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/MassiPI/foscam-motion/issues",
+  "requirements": [],
+  "version": "1.1.0"
+}

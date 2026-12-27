@@ -1,0 +1,248 @@
+{
+ "config": {
+  "step": {
+   "user": {
+    "title": "Camera Foscam",
+    "data": {
+     "host": "Indirizzo IP",
+     "port": "Porta",
+     "username": "Utente",
+     "password": "Password",
+     "base_url": "Indirizzo di Home Assistant visto dalla camera"
+    }
+   },
+   "reconfigure": {
+    "title": "Camera Foscam",
+    "data": {
+     "host": "Indirizzo IP",
+     "port": "Porta",
+     "username": "Utente",
+     "password": "Password",
+     "base_url": "Indirizzo di Home Assistant visto dalla camera"
+    }
+   },
+   "reauth_confirm": {
+    "title": "Camera Foscam",
+    "data": {
+     "host": "Indirizzo IP",
+     "port": "Porta",
+     "username": "Utente",
+     "password": "Password",
+     "base_url": "Indirizzo di Home Assistant visto dalla camera"
+    }
+   }
+  },
+  "error": {
+   "invalid_auth": "Utente o password errati",
+   "cannot_connect": "Camera non raggiungibile o comando non supportato"
+  },
+  "abort": {
+   "already_configured": "Camera già configurata",
+   "reauth_successful": "Accesso aggiornato",
+   "reconfigure_successful": "Configurazione aggiornata"
+  }
+ },
+ "entity": {
+  "switch": {
+   "isenable": {
+    "name": "Rilevazione movimento"
+   }
+  },
+  "binary_sensor": {
+   "motion": {
+    "name": "Movimento rilevato"
+   },
+   "webhook_linked": {
+    "name": "Webhook collegato"
+   },
+   "ismovalarmenable": {
+    "name": "Rilevazione da immagine"
+   },
+   "ispiralarmenable": {
+    "name": "Rilevazione PIR"
+   }
+  },
+  "button": {
+   "link_webhook": {
+    "name": "Collega a Home Assistant"
+   },
+   "unlink_webhook": {
+    "name": "Scollega da Home Assistant"
+   },
+   "reboot": {
+    "name": "Riavvia camera"
+   }
+  },
+  "text": {
+   "alarm_url": {
+    "name": "Alarm URL"
+   }
+  },
+  "select": {
+   "preset": {
+    "name": "Preset",
+    "state": {
+     "placeholder": "Seleziona"
+    }
+   }
+  },
+  "sensor": {
+   "linkage": {
+    "name": "Azioni al movimento",
+    "state": {
+     "v0": "Nessuna",
+     "v1": "Suono",
+     "v2": "Email",
+     "v3": "Suono, Email",
+     "v4": "Foto",
+     "v5": "Suono, Foto",
+     "v6": "Email, Foto",
+     "v7": "Suono, Email, Foto",
+     "v8": "Registrazione",
+     "v9": "Suono, Registrazione",
+     "v10": "Email, Registrazione",
+     "v11": "Suono, Email, Registrazione",
+     "v12": "Foto, Registrazione",
+     "v13": "Suono, Foto, Registrazione",
+     "v14": "Email, Foto, Registrazione",
+     "v15": "Suono, Email, Foto, Registrazione",
+     "other": "Altro"
+    },
+    "state_attributes": {
+     "value": {
+      "name": "Valore"
+     }
+    }
+   },
+   "sensitivity": {
+    "name": "Sensibilità",
+    "state": {
+     "lowest": "Minima",
+     "very_low": "Molto bassa",
+     "low": "Bassa",
+     "normal": "Normale",
+     "high": "Alta"
+    },
+    "state_attributes": {
+     "value": {
+      "name": "Valore"
+     }
+    }
+   },
+   "trigger_interval": {
+    "name": "Intervallo trigger",
+    "state_attributes": {
+     "camera_value": {
+      "name": "Valore camera"
+     }
+    }
+   },
+   "snap_interval": {
+    "name": "Intervallo foto"
+   },
+   "schedule": {
+    "name": "Programmazione",
+    "state": {
+     "always": "Sempre",
+     "never": "Mai",
+     "custom": "Personalizzata"
+    },
+    "state_attributes": {
+     "monday": {
+      "name": "Lunedì"
+     },
+     "tuesday": {
+      "name": "Martedì"
+     },
+     "wednesday": {
+      "name": "Mercoledì"
+     },
+     "thursday": {
+      "name": "Giovedì"
+     },
+     "friday": {
+      "name": "Venerdì"
+     },
+     "saturday": {
+      "name": "Sabato"
+     },
+     "sunday": {
+      "name": "Domenica"
+     }
+    }
+   },
+   "area": {
+    "name": "Celle area attive",
+    "state_attributes": {
+     "row_01": {
+      "name": "Riga 1"
+     },
+     "row_02": {
+      "name": "Riga 2"
+     },
+     "row_03": {
+      "name": "Riga 3"
+     },
+     "row_04": {
+      "name": "Riga 4"
+     },
+     "row_05": {
+      "name": "Riga 5"
+     },
+     "row_06": {
+      "name": "Riga 6"
+     },
+     "row_07": {
+      "name": "Riga 7"
+     },
+     "row_08": {
+      "name": "Riga 8"
+     },
+     "row_09": {
+      "name": "Riga 9"
+     },
+     "row_10": {
+      "name": "Riga 10"
+     }
+    }
+   }
+  }
+ },
+ "services": {
+  "save_preset": {
+   "name": "Salva preset",
+   "description": "Salva la posizione attuale con questo nome.",
+   "fields": {
+    "device_id": {
+     "name": "Camera"
+    },
+    "name": {
+     "name": "Nome del preset"
+    }
+   }
+  },
+  "delete_preset": {
+   "name": "Elimina preset",
+   "description": "Elimina il preset con questo nome.",
+   "fields": {
+    "device_id": {
+     "name": "Camera"
+    },
+    "name": {
+     "name": "Nome del preset"
+    }
+   }
+  }
+ },
+ "exceptions": {
+  "camera_not_found": {
+   "message": "Camera Foscam Motion non trovata o non disponibile"
+  },
+  "no_ptz": {
+   "message": "Questa camera non supporta i preset"
+  },
+  "url_not_changed": {
+   "message": "La camera non ha cambiato l'Alarm URL"
+  }
+ }
+}

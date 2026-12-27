@@ -1,0 +1,22 @@
+save_preset:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: foscam_motion
+    name:
+      required: true
+      selector:
+        text:
+delete_preset:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: foscam_motion
+    name:
+      required: true
+      selector:
+        text:

@@ -1,0 +1,248 @@
+{
+ "config": {
+  "step": {
+   "user": {
+    "title": "Foscam camera",
+    "data": {
+     "host": "IP address",
+     "port": "Port",
+     "username": "Username",
+     "password": "Password",
+     "base_url": "Home Assistant URL as seen by the camera"
+    }
+   },
+   "reconfigure": {
+    "title": "Foscam camera",
+    "data": {
+     "host": "IP address",
+     "port": "Port",
+     "username": "Username",
+     "password": "Password",
+     "base_url": "Home Assistant URL as seen by the camera"
+    }
+   },
+   "reauth_confirm": {
+    "title": "Foscam camera",
+    "data": {
+     "host": "IP address",
+     "port": "Port",
+     "username": "Username",
+     "password": "Password",
+     "base_url": "Home Assistant URL as seen by the camera"
+    }
+   }
+  },
+  "error": {
+   "invalid_auth": "Invalid credentials",
+   "cannot_connect": "Cannot connect or unsupported command"
+  },
+  "abort": {
+   "already_configured": "Already configured",
+   "reauth_successful": "Credentials updated",
+   "reconfigure_successful": "Configuration updated"
+  }
+ },
+ "entity": {
+  "switch": {
+   "isenable": {
+    "name": "Motion detection"
+   }
+  },
+  "binary_sensor": {
+   "motion": {
+    "name": "Motion detected"
+   },
+   "webhook_linked": {
+    "name": "Webhook linked"
+   },
+   "ismovalarmenable": {
+    "name": "Image based detection"
+   },
+   "ispiralarmenable": {
+    "name": "PIR detection"
+   }
+  },
+  "button": {
+   "link_webhook": {
+    "name": "Link to Home Assistant"
+   },
+   "unlink_webhook": {
+    "name": "Unlink from Home Assistant"
+   },
+   "reboot": {
+    "name": "Reboot camera"
+   }
+  },
+  "text": {
+   "alarm_url": {
+    "name": "Alarm URL"
+   }
+  },
+  "select": {
+   "preset": {
+    "name": "Preset",
+    "state": {
+     "placeholder": "Select"
+    }
+   }
+  },
+  "sensor": {
+   "linkage": {
+    "name": "Motion actions",
+    "state": {
+     "v0": "None",
+     "v1": "Sound",
+     "v2": "Email",
+     "v3": "Sound, Email",
+     "v4": "Snapshot",
+     "v5": "Sound, Snapshot",
+     "v6": "Email, Snapshot",
+     "v7": "Sound, Email, Snapshot",
+     "v8": "Recording",
+     "v9": "Sound, Recording",
+     "v10": "Email, Recording",
+     "v11": "Sound, Email, Recording",
+     "v12": "Snapshot, Recording",
+     "v13": "Sound, Snapshot, Recording",
+     "v14": "Email, Snapshot, Recording",
+     "v15": "Sound, Email, Snapshot, Recording",
+     "other": "Other"
+    },
+    "state_attributes": {
+     "value": {
+      "name": "Value"
+     }
+    }
+   },
+   "sensitivity": {
+    "name": "Sensitivity",
+    "state": {
+     "lowest": "Lowest",
+     "very_low": "Very low",
+     "low": "Low",
+     "normal": "Normal",
+     "high": "High"
+    },
+    "state_attributes": {
+     "value": {
+      "name": "Value"
+     }
+    }
+   },
+   "trigger_interval": {
+    "name": "Trigger interval",
+    "state_attributes": {
+     "camera_value": {
+      "name": "Camera value"
+     }
+    }
+   },
+   "snap_interval": {
+    "name": "Snapshot interval"
+   },
+   "schedule": {
+    "name": "Schedule",
+    "state": {
+     "always": "Always",
+     "never": "Never",
+     "custom": "Custom"
+    },
+    "state_attributes": {
+     "monday": {
+      "name": "Monday"
+     },
+     "tuesday": {
+      "name": "Tuesday"
+     },
+     "wednesday": {
+      "name": "Wednesday"
+     },
+     "thursday": {
+      "name": "Thursday"
+     },
+     "friday": {
+      "name": "Friday"
+     },
+     "saturday": {
+      "name": "Saturday"
+     },
+     "sunday": {
+      "name": "Sunday"
+     }
+    }
+   },
+   "area": {
+    "name": "Active area cells",
+    "state_attributes": {
+     "row_01": {
+      "name": "Row 1"
+     },
+     "row_02": {
+      "name": "Row 2"
+     },
+     "row_03": {
+      "name": "Row 3"
+     },
+     "row_04": {
+      "name": "Row 4"
+     },
+     "row_05": {
+      "name": "Row 5"
+     },
+     "row_06": {
+      "name": "Row 6"
+     },
+     "row_07": {
+      "name": "Row 7"
+     },
+     "row_08": {
+      "name": "Row 8"
+     },
+     "row_09": {
+      "name": "Row 9"
+     },
+     "row_10": {
+      "name": "Row 10"
+     }
+    }
+   }
+  }
+ },
+ "services": {
+  "save_preset": {
+   "name": "Save preset",
+   "description": "Saves the current position with this name.",
+   "fields": {
+    "device_id": {
+     "name": "Camera"
+    },
+    "name": {
+     "name": "Preset name"
+    }
+   }
+  },
+  "delete_preset": {
+   "name": "Delete preset",
+   "description": "Deletes the preset with this name.",
+   "fields": {
+    "device_id": {
+     "name": "Camera"
+    },
+    "name": {
+     "name": "Preset name"
+    }
+   }
+  }
+ },
+ "exceptions": {
+  "camera_not_found": {
+   "message": "Foscam Motion camera not found or unavailable"
+  },
+  "no_ptz": {
+   "message": "This camera does not support presets"
+  },
+  "url_not_changed": {
+   "message": "The camera did not change the Alarm URL"
+  }
+ }
+}
