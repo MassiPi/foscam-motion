@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0
+- Added a "P2P access" switch.
+
 ## 1.1.0
 - Added a "Reboot camera" button.
 

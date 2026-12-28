@@ -17,6 +17,7 @@ configuration, turns detection on and off, and receives motion notifications.
 - **Shows the configuration** as human-readable sensors.
 - **Manages PTZ presets:** go to, save and delete.
 - **Reboots the camera** from a button.
+- **Turns P2P access on and off** (`getP2PEnable` / `setP2PEnable`), if the camera supports it.
 - **Supports multiple cameras**, with English and Italian translations.
 
 ## What it does NOT do
@@ -74,6 +75,7 @@ If the camera has never returned a valid configuration, the first activation use
 | Platform | Name | Description |
 |---|---|---|
 | Switch | Motion detection | Turns detection on and off |
+| Switch | P2P access | Remote access through Foscam P2P |
 | Binary sensor | Motion detected | Available only while the camera is linked |
 | Binary sensor | Webhook linked | The Alarm URL matches the integration's webhook |
 | Binary sensor | Image based detection, PIR detection | Read-only |

@@ -33,6 +33,7 @@ class FoscamCoordinator(DataUpdateCoordinator):
         self.profile: dict[str, str] = {}
         self.motion = False
         self._has_ptz = True
+        self._has_p2p = True
         self._off_timer = None
         self._lock = asyncio.Lock()
         self._store: Store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}")
@@ -101,6 +102,10 @@ class FoscamCoordinator(DataUpdateCoordinator):
             await self.client.presets()
         except FoscamError:
             self._has_ptz = False  # camera senza PTZ: niente entita' preset
+        try:
+            await self.client.command("getP2PEnable")
+        except FoscamError:
+            self._has_p2p = False
 
     async def _async_update_data(self) -> dict:
         try:
@@ -108,6 +113,7 @@ class FoscamCoordinator(DataUpdateCoordinator):
                 cfg = await self.client.motion_config()
                 url = await self.client.alarm_url()
                 presets = await self.client.presets() if self._has_ptz else None
+                p2p = (await self.client.command("getP2PEnable")).get("enable") if self._has_p2p else None
         except FoscamAuthError as err:
             raise ConfigEntryAuthFailed(str(err)) from err
         except FoscamError as err:
@@ -115,7 +121,7 @@ class FoscamCoordinator(DataUpdateCoordinator):
         _LOGGER.debug("%s letto: isEnable=%s alarm_url=%s", self.name, cfg.get("isEnable"), url)
         if is_usable(cfg):
             await self._remember(cfg)
-        return {"motion": effective_config(cfg, self.profile), "alarm_url": url, "presets": presets}
+        return {"motion": effective_config(cfg, self.profile), "alarm_url": url, "presets": presets, "p2p": p2p}
 
     async def _remember(self, cfg: dict) -> None:
         profile = {k: v for k, v in cfg.items() if k != "isEnable"}
@@ -131,6 +137,14 @@ class FoscamCoordinator(DataUpdateCoordinator):
                 if is_usable(current):
                     await self._remember(current)
                 await self.client.set_motion_config(toggle_config(current, self.profile, enable))
+        except FoscamError as err:
+            raise HomeAssistantError(str(err)) from err
+        await self.async_refresh()
+
+    async def async_set_p2p(self, enable: bool) -> None:
+        try:
+            async with self._lock:
+                await self.client.command("setP2PEnable", enable=int(enable))
         except FoscamError as err:
             raise HomeAssistantError(str(err)) from err
         await self.async_refresh()

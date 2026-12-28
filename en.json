@@ -46,6 +46,9 @@
   "switch": {
    "isenable": {
     "name": "Motion detection"
+   },
+   "p2p": {
+    "name": "P2P access"
    }
   },
   "binary_sensor": {
